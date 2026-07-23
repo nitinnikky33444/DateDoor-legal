@@ -1,0 +1,250 @@
+/* DateDoor — legal & safety pages
+   Palette pulled from the app's keyhole mark, muted for long reading. */
+
+:root {
+  --ink: #1a1620;
+  --body: #4a4453;
+  --quiet: #7d7589;
+  --paper: #faf8fb;
+  --card: #ffffff;
+  --rule: #e9e3ee;
+  --pink: #e1306c;
+  --ember: #f77737;
+  --measure: 34rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.003em;
+}
+
+.wrap {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+/* ---- Masthead ---- */
+
+header.masthead {
+  border-bottom: 1px solid var(--rule);
+  background: var(--card);
+}
+
+.masthead-inner {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.mark svg { display: block; }
+
+.mark-name {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mark-tag {
+  font-size: 0.78rem;
+  color: var(--quiet);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The one flourish: a gradient hairline lifted from the app icon. */
+.gradient-rule {
+  height: 2px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, var(--ember), var(--pink));
+}
+
+nav.docs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 1.1rem;
+  font-size: 0.9rem;
+}
+
+nav.docs a {
+  color: var(--quiet);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+}
+
+nav.docs a:hover { color: var(--ink); }
+
+nav.docs a[aria-current='page'] {
+  color: var(--ink);
+  border-bottom-color: var(--pink);
+  font-weight: 600;
+}
+
+/* ---- Type ---- */
+
+h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 3rem 0 0.75rem;
+}
+
+.standfirst {
+  font-size: 1.06rem;
+  color: var(--body);
+  margin: 0 0 1.25rem;
+}
+
+.stamp {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--quiet);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Legal documents genuinely get cited by clause, so the numbers
+   carry information rather than decoration. */
+section.clause { margin-top: 2.75rem; }
+
+section.clause h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 0.6rem;
+  display: flex;
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+section.clause h2 .n {
+  font-family: 'Figtree', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--pink);
+  flex: none;
+  padding-top: 0.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1.6rem 0 0.4rem;
+}
+
+p { margin: 0 0 1rem; }
+
+ul { margin: 0 0 1rem; padding-left: 1.1rem; }
+li { margin-bottom: 0.45rem; }
+li::marker { color: var(--quiet); }
+
+a { color: var(--pink); }
+a:hover { color: var(--ember); }
+
+strong { color: var(--ink); font-weight: 600; }
+
+/* ---- Callout ---- */
+
+.callout {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--pink);
+  border-radius: 0 10px 10px 0;
+  padding: 1.1rem 1.25rem;
+  margin: 1.75rem 0;
+}
+
+.callout p:last-child { margin-bottom: 0; }
+
+.callout .label {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink);
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+/* ---- Hub cards ---- */
+
+.cards { margin-top: 2.5rem; }
+
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.35rem 1.4rem;
+  margin-bottom: 0.85rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover { border-color: var(--pink); transform: translateY(-1px); }
+
+.card h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.3rem;
+}
+
+.card p { font-size: 0.94rem; margin: 0; color: var(--quiet); }
+
+/* ---- Footer ---- */
+
+footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  font-size: 0.86rem;
+  color: var(--quiet);
+}
+
+footer a { color: var(--quiet); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
